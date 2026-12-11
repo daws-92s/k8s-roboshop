@@ -1,12 +1,12 @@
-# apiVersion: v1
-# kind: Secret
-# metadata:
-#   name: payment
-#   namespace: roboshop
-# type: Opaque
-# data:
-#   DB_USER: "c2hpcHBpbmc="
-#   DB_PASSWORD: "Um9ib1Nob3BAMQo=="
+apiVersion: v1
+kind: Secret
+metadata:
+  name: payment
+  namespace: roboshop
+type: Opaque
+data:
+  AMQP_USER: "cm9ib3Nob3AK"
+  AMQP_PASS: "cm9ib3Nob3AxMjMK"
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -50,6 +50,8 @@ spec:
         image: joindevops/payment:1.0.0
         envFrom:
         - configMapRef:
+            name: payment
+        - secretRef:
             name: payment
         resources:
           requests:
